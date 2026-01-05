@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Objetos Perdidos/Encontrados - ILHA FROTA{% endblock %}
+
+{% block header %}
+<header class="app-header">
+    <div class="header-top">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+            🌙
+        </button>
+        <div class="trip-code">LF01</div>
+    </div>
+    
+    <h1 class="app-title">OBJS PERD./ENCONT.</h1>
+    
+    <div class="header-buttons">
+        <a href="#" class="header-btn">Iniciar</a>
+        <a href="#" class="header-btn">UMa</a>
+        <a href="#" class="header-btn">Contacto</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<form method="POST" id="lost-found-form">
+    <h2 class="page-title">Reportar objeto perdido ou encontrado:</h2>
+    
+    <!-- Hidden inputs -->
+    <input type="hidden" name="action" id="action-type">
+    <input type="hidden" name="item_type" id="item-type" value="general">
+    
+    <!-- Action selection -->
+    <div class="option-buttons" style="margin-bottom: 25px;">
+        <button type="button" class="option-btn action-btn" data-value="lost">
+            📱 Perdi um objeto
+        </button>
+        
+        <button type="button" class="option-btn action-btn" data-value="found">
+            🔍 Encontrei um objeto
+        </button>
+    </div>
+    
+    <!-- Item type selection -->
+    <div id="item-type-section" style="display: none; margin-bottom: 20px;">
+        <h3 style="font-size: 16px; margin-bottom: 15px; color: var(--text-primary);">
+            Tipo de objeto:
+        </h3>
+        
+        <div class="option-buttons">
+            <button type="button" class="option-btn type-btn" data-value="phone">
+                📱 Telefone/Celular
+            </button>
+            
+            <button type="button" class="option-btn type-btn" data-value="wallet">
+                💳 Carteira/Documentos
+            </button>
+            
+            <button type="button" class="option-btn type-btn" data-value="bag">
+                🎒 Bolsa/Mochila
+            </button>
+            
+            <button type="button" class="option-btn type-btn" data-value="clothing">
+                👕 Roupa/Acessórios
+            </button>
+            
+            <button type="button" class="option-btn type-btn" data-value="electronics">
+                🎧 Eletrônicos
+            </button>
+            
+            <button type="button" class="option-btn type-btn" data-value="other">
+                ❓ Outro
+            </button>
+        </div>
+    </div>
+    
+    <!-- Description -->
+    <div id="description-section" style="display: none;">
+        <div class="form-group">
+            <label for="description" class="form-label">Descrição detalhada:</label>
+            <textarea 
+                id="description" 
+                name="description" 
+                class="form-input form-textarea"
+                placeholder="Descreva o objeto (cor, marca, características especiais, onde foi perdido/encontrado...)"
+                maxlength="300"
+                required
+            ></textarea>
+        </div>
+        
+        <!-- Submit button -->
+        <div class="alert-buttons" style="justify-content: center; margin-top: 25px;">
+            <button type="submit" class="alert-btn primary" disabled>
+                REPORTAR OBJETO
+            </button>
+        </div>
+    </div>
+</form>
+
+<!-- Back button -->
+<a href="{{ url_for('main.menu') }}" class="btn btn-back">
+    VOLTAR
+</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('lost-found-form');
+    const actionInput = document.getElementById('action-type');
+    const itemTypeInput = document.getElementById('item-type');
+    const descriptionInput = document.getElementById('description');
+    const submitButton = document.querySelector('.alert-btn');
+    
+    const actionButtons = document.querySelectorAll('.action-btn');
+    const typeButtons = document.querySelectorAll('.type-btn');
+    const itemTypeSection = document.getElementById('item-type-section');
+    const descriptionSection = document.getElementById('description-section');
+    
+    // Handle action button clicks (lost/found)
+    actionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove selected class from all action buttons
+            actionButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            this.classList.add('selected');
+            
+            // Set the action value
+            actionInput.value = this.dataset.value;
+            
+            // Show item type section
+            itemTypeSection.style.display = 'block';
+            
+            // Update placeholder text based on action
+            const placeholder = this.dataset.value === 'lost' 
+                ? 'Descreva o objeto perdido (cor, marca, onde foi perdido...)'
+                : 'Descreva o objeto encontrado (cor, marca, onde foi encontrado...)';
+            descriptionInput.placeholder = placeholder;
+            
+            updateSubmitButton();
+        });
+    });
+    
+    // Handle item type button clicks
+    typeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove selected class from all type buttons
+            typeButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            this.classList.add('selected');
+            
+            // Set the item type value
+            itemTypeInput.value = this.dataset.value;
+            
+            // Show description section
+            descriptionSection.style.display = 'block';
+            descriptionInput.focus();
+            
+            updateSubmitButton();
+        });
+    });
+    
+    // Handle description input changes
+    descriptionInput.addEventListener('input', function() {
+        updateSubmitButton();
+    });
+    
+    function updateSubmitButton() {
+        const hasAction = actionInput.value !== '';
+        const hasType = itemTypeInput.value !== '';
+        const hasDescription = descriptionInput.value.trim().length > 0;
+        
+        const shouldEnable = hasAction && hasType && hasDescription;
+        
+        submitButton.disabled = !shouldEnable;
+        submitButton.style.opacity = shouldEnable ? '1' : '0.5';
+        
+        // Update button text based on action
+        if (actionInput.value === 'lost') {
+            submitButton.textContent = 'REPORTAR PERDA';
+        } else if (actionInput.value === 'found') {
+            submitButton.textContent = 'REPORTAR ACHADO';
+        } else {
+            submitButton.textContent = 'REPORTAR OBJETO';
+        }
+    }
+});
+</script>
+{% endblock %}

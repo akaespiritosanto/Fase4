@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Emergência - ILHA FROTA{% endblock %}
+
+{% block header %}
+<header class="app-header">
+    <div class="header-top">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+            🌙
+        </button>
+        <div class="trip-code">E03</div>
+    </div>
+    
+    <h1 class="app-title">EMERGÊNCIA</h1>
+    
+    <div class="header-buttons">
+        <a href="#" class="header-btn">Iniciar</a>
+        <a href="#" class="header-btn">UMa</a>
+        <a href="#" class="header-btn">Contacto</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<form method="POST" id="emergency-form">
+    <h2 class="page-title">Escolha o tipo de emergência:</h2>
+    
+    <!-- Hidden inputs -->
+    <input type="hidden" name="emergency_type" id="selected-emergency">
+    <input type="hidden" name="alert_target" id="alert-target" value="driver">
+    
+    <!-- Emergency type buttons -->
+    <div class="option-buttons">
+        <button type="button" class="option-btn" data-value="saude_grave">
+            Problema de saúde grave
+        </button>
+        
+        <button type="button" class="option-btn" data-value="passageiro_caido">
+            Passageiro caído / imobilizado
+        </button>
+        
+        <button type="button" class="option-btn" data-value="avaria_perigosa">
+            Avaria perigosa / possível acidente
+        </button>
+        
+        <button type="button" class="option-btn" data-value="briga">
+            Briga / agressão
+        </button>
+    </div>
+    
+    <!-- Custom reason section -->
+    <div class="custom-input-section" style="display: none;">
+        <div class="form-group">
+            <label for="custom_reason" class="form-label">Outro motivo:</label>
+            <textarea 
+                id="custom_reason" 
+                name="custom_reason" 
+                class="form-input form-textarea"
+                placeholder="Descreva a emergência..."
+                maxlength="200"
+            ></textarea>
+        </div>
+    </div>
+    
+    <!-- Other reason button -->
+    <div style="margin: 20px 0;">
+        <button type="button" class="option-btn" data-value="outro">
+            Outro motivo: ___________________
+        </button>
+    </div>
+    
+    <!-- Alert buttons -->
+    <div class="alert-buttons">
+        <button type="button" class="alert-btn" id="alert-driver" disabled>
+            ALERTAR MOTORISTA
+        </button>
+        
+        <button type="button" class="alert-btn" id="alert-112" disabled>
+            ALERTAR 112
+        </button>
+    </div>
+</form>
+
+<!-- Back button -->
+<a href="{{ url_for('main.menu') }}" class="btn btn-back">
+    VOLTAR
+</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('emergency-form');
+    const emergencyInput = document.getElementById('selected-emergency');
+    const alertTargetInput = document.getElementById('alert-target');
+    const customSection = document.querySelector('.custom-input-section');
+    const customInput = document.getElementById('custom_reason');
+    const alertDriverBtn = document.getElementById('alert-driver');
+    const alert112Btn = document.getElementById('alert-112');
+    const optionButtons = document.querySelectorAll('.option-btn');
+    
+    // Handle option button clicks
+    optionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove selected class from all buttons
+            optionButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            this.classList.add('selected');
+            
+            // Set the emergency type value
+            const value = this.dataset.value;
+            emergencyInput.value = value;
+            
+            // Show/hide custom input
+            if (value === 'outro') {
+                customSection.style.display = 'block';
+                customInput.focus();
+            } else {
+                customSection.style.display = 'none';
+                customInput.value = '';
+            }
+            
+            updateAlertButtons();
+        });
+    });
+    
+    // Handle custom input changes
+    customInput.addEventListener('input', function() {
+        updateAlertButtons();
+    });
+    
+    // Handle alert button clicks
+    alertDriverBtn.addEventListener('click', function() {
+        if (!this.disabled) {
+            alertTargetInput.value = 'driver';
+            form.submit();
+        }
+    });
+    
+    alert112Btn.addEventListener('click', function() {
+        if (!this.disabled) {
+            alertTargetInput.value = '112';
+            form.submit();
+        }
+    });
+    
+    function updateAlertButtons() {
+        const selectedButton = document.querySelector('.option-btn.selected');
+        let shouldEnable = false;
+        
+        if (selectedButton) {
+            if (selectedButton.dataset.value === 'outro') {
+                shouldEnable = customInput.value.trim().length > 0;
+            } else {
+                shouldEnable = true;
+            }
+        }
+        
+        alertDriverBtn.disabled = !shouldEnable;
+        alert112Btn.disabled = !shouldEnable;
+        
+        alertDriverBtn.style.opacity = shouldEnable ? '1' : '0.5';
+        alert112Btn.style.opacity = shouldEnable ? '1' : '0.5';
+    }
+});
+</script>
+{% endblock %}

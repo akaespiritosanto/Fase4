@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Página não encontrada - ILHA FROTA{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">
+        <span class="material-icons">error_outline</span>
+    </div>
+    
+    <h1 class="error-title">Página não encontrada</h1>
+    <p class="error-message">A página que você está procurando não existe ou foi movida.</p>
+    
+    <div class="error-actions">
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary">
+            <span class="material-icons">home</span>
+            Voltar ao início
+        </a>
+        
+        {% if session.get('passenger_session_id') %}
+        <a href="{{ url_for('main.menu') }}" class="btn btn-secondary">
+            <span class="material-icons">menu</span>
+            Menu principal
+        </a>
+        {% endif %}
+        
+        {% if session.get('driver_trip_id') %}
+        <a href="{{ url_for('driver.dashboard') }}" class="btn btn-secondary">
+            <span class="material-icons">dashboard</span>
+            Dashboard do motorista
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.error-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.error-icon {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.error-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.error-message {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.error-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+</style>
+{% endblock %}

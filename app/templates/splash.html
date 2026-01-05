@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1c344b">
+    <title>ILHA FROTA - Tour Bus Smart System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <div class="splash-screen">
+        <!-- Animated background circles -->
+        <div class="splash-circles">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        
+        <!-- Main content -->
+        <div class="splash-content">
+            <h1 class="splash-title">TOUR BUS SMART SYSTEM</h1>
+            <p class="splash-version">Version 01.001.2025</p>
+            
+            <!-- Bus image -->
+            <div class="splash-bus">
+                <img src="{{ url_for('static', filename='images/bus.svg') }}" alt="Bus" class="bus-image">
+            </div>
+            
+            <p class="splash-tagline">Made in Portugal PT</p>
+            
+            <!-- Status icons -->
+            <div class="splash-icons">
+                <span class="splash-icon">☁️</span>
+                <span class="splash-icon">☀️</span>
+                <span class="splash-icon">💧</span>
+                <span class="splash-icon">📶</span>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="splash-footer">
+            Mobile - Light
+        </div>
+    </div>
+    
+    <script>
+        // Auto-redirect to main app after 3 seconds
+        setTimeout(() => {
+            window.location.href = "{{ url_for('auth.login') }}";
+        }, 3000);
+        
+        // Allow tap to skip
+        document.addEventListener('click', () => {
+            window.location.href = "{{ url_for('auth.login') }}";
+        });
+    </script>
+</body>
+</html>

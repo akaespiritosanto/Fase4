@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Votação - ILHA FROTA{% endblock %}
+
+{% block header %}
+<header class="app-header">
+    <div class="header-top">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+            🌙
+        </button>
+        <div class="trip-code">V01</div>
+    </div>
+    
+    <h1 class="app-title">VOTAÇÃO</h1>
+    
+    <div class="header-buttons">
+        <a href="#" class="header-btn">Iniciar</a>
+        <a href="#" class="header-btn">UMa</a>
+        <a href="#" class="header-btn">Contacto</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<form method="POST" id="vote-form">
+    <h2 class="page-title">Participe da votação:</h2>
+    
+    <!-- Hidden inputs -->
+    <input type="hidden" name="vote_topic" id="vote-topic" value="parada_proxima">
+    <input type="hidden" name="vote_option" id="vote-option">
+    
+    <!-- Vote topic -->
+    <div style="margin-bottom: 20px;">
+        <h3 style="font-size: 16px; margin-bottom: 15px; color: var(--text-primary);">
+            Próxima parada: Restaurante ou Posto de Combustível?
+        </h3>
+    </div>
+    
+    <!-- Vote options -->
+    <div class="option-buttons">
+        <button type="button" class="option-btn" data-value="restaurante">
+            🍽️ Restaurante
+        </button>
+        
+        <button type="button" class="option-btn" data-value="posto">
+            ⛽ Posto de Combustível
+        </button>
+        
+        <button type="button" class="option-btn" data-value="ambos">
+            🍽️⛽ Ambos (se possível)
+        </button>
+        
+        <button type="button" class="option-btn" data-value="nenhum">
+            ❌ Nenhum (continuar viagem)
+        </button>
+    </div>
+    
+    <!-- Optional comment -->
+    <div class="form-group" style="margin-top: 20px;">
+        <label for="comment" class="form-label">Comentário (opcional):</label>
+        <textarea 
+            id="comment" 
+            name="comment" 
+            class="form-input form-textarea"
+            placeholder="Adicione um comentário sobre sua escolha..."
+            maxlength="200"
+        ></textarea>
+    </div>
+    
+    <!-- Submit button -->
+    <div class="alert-buttons" style="justify-content: center; margin-top: 25px;">
+        <button type="submit" class="alert-btn primary" disabled>
+            ENVIAR VOTO
+        </button>
+    </div>
+</form>
+
+<!-- Back button -->
+<a href="{{ url_for('main.menu') }}" class="btn btn-back">
+    VOLTAR
+</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('vote-form');
+    const voteOptionInput = document.getElementById('vote-option');
+    const submitButton = document.querySelector('.alert-btn');
+    const optionButtons = document.querySelectorAll('.option-btn');
+    
+    // Handle option button clicks
+    optionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove selected class from all buttons
+            optionButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            this.classList.add('selected');
+            
+            // Set the vote option value
+            voteOptionInput.value = this.dataset.value;
+            
+            // Enable submit button
+            submitButton.disabled = false;
+            submitButton.style.opacity = '1';
+        });
+    });
+});
+</script>
+{% endblock %}

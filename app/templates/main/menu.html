@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Menu Principal - ILHA FROTA{% endblock %}
+
+{% block content %}
+<!-- Main menu buttons matching reference images exactly -->
+<div class="menu-buttons">
+    <!-- Stop Request Button -->
+    <a href="{{ url_for('alerts.stop_request') }}" class="btn btn-primary">
+        Pedir Paragem
+    </a>
+    
+    <!-- Emergency Button - Prominent red styling -->
+    <a href="{{ url_for('alerts.emergency') }}" class="btn btn-emergency">
+        Emergência
+    </a>
+    
+    <!-- Voting Button -->
+    <a href="{{ url_for('alerts.vote') }}" class="btn btn-primary">
+        Votação
+    </a>
+    
+    <!-- Lost/Found Objects Button -->
+    <a href="{{ url_for('alerts.lost_found') }}" class="btn btn-primary">
+        Objs Perd./Encont.
+    </a>
+    
+    <!-- Messages Button -->
+    <a href="{{ url_for('alerts.message') }}" class="btn btn-primary">
+        Mensagens
+    </a>
+</div>
+
+<!-- Bottom navigation buttons -->
+<div style="margin-top: auto; padding-top: 20px;">
+    <!-- Additional menu buttons from landscape view -->
+    <div style="display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap;">
+        <a href="#" class="header-btn" style="flex: 1; min-width: 120px; background-color: var(--btn-secondary); color: var(--btn-secondary-text); padding: 8px 12px; border-radius: 15px; text-decoration: none; text-align: center; font-size: 12px;">
+            Informações Viagens
+        </a>
+        <a href="{{ url_for('alerts.vote') }}" class="header-btn" style="flex: 1; min-width: 120px; background-color: var(--btn-secondary); color: var(--btn-secondary-text); padding: 8px 12px; border-radius: 15px; text-decoration: none; text-align: center; font-size: 12px;">
+            Votação - Detalhes
+        </a>
+        <a href="#" class="header-btn" style="flex: 1; min-width: 120px; background-color: var(--btn-secondary); color: var(--btn-secondary-text); padding: 8px 12px; border-radius: 15px; text-decoration: none; text-align: center; font-size: 12px;">
+            Aviso - Sistemas
+        </a>
+        <a href="#" class="header-btn" style="flex: 1; min-width: 120px; background-color: var(--btn-secondary); color: var(--btn-secondary-text); padding: 8px 12px; border-radius: 15px; text-decoration: none; text-align: center; font-size: 12px;">
+            Reservado motorista
+        </a>
+    </div>
+    
+    <!-- Exit Button -->
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-exit">
+        SAIR<br><span style="font-size: 12px; font-weight: normal;">(Programa Frota)</span>
+    </a>
+</div>
+{% endblock %}

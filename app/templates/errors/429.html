@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Muitas tentativas - ILHA FROTA{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">
+        <span class="material-icons">hourglass_empty</span>
+    </div>
+    
+    <h1 class="error-title">Muitas tentativas</h1>
+    <p class="error-message">Você fez muitas tentativas em pouco tempo. Aguarde alguns minutos antes de tentar novamente.</p>
+    
+    <div class="error-actions">
+        <button onclick="history.back()" class="btn btn-primary">
+            <span class="material-icons">arrow_back</span>
+            Voltar
+        </button>
+        
+        <a href="{{ url_for('main.index') }}" class="btn btn-secondary">
+            <span class="material-icons">home</span>
+            Página inicial
+        </a>
+    </div>
+</div>
+
+<style>
+.error-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.error-icon {
+    font-size: 4rem;
+    color: var(--color-warning);
+    margin-bottom: 1rem;
+}
+
+.error-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.error-message {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.error-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+</style>
+{% endblock %}

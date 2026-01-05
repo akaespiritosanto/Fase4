@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Acesso negado - ILHA FROTA{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">
+        <span class="material-icons">block</span>
+    </div>
+    
+    <h1 class="error-title">Acesso negado</h1>
+    <p class="error-message">Você não tem permissão para acessar esta página.</p>
+    
+    <div class="error-actions">
+        <a href="{{ url_for('main.index') }}" class="btn btn-primary">
+            <span class="material-icons">home</span>
+            Voltar ao início
+        </a>
+        
+        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+            <span class="material-icons">login</span>
+            Fazer login
+        </a>
+    </div>
+</div>
+
+<style>
+.error-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.error-icon {
+    font-size: 4rem;
+    color: var(--color-danger);
+    margin-bottom: 1rem;
+}
+
+.error-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.error-message {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.error-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.error-actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+</style>
+{% endblock %}

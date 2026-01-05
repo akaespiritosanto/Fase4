@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Login - ILHA FROTA{% endblock %}
+
+{% block content %}
+<form method="POST" class="login-form">
+    <div class="form-group">
+        <label for="passenger_number" class="form-label">Número do Passageiro:</label>
+        <input 
+            type="number" 
+            id="passenger_number" 
+            name="passenger_number" 
+            class="form-input"
+            required 
+            placeholder="Digite o seu número de passageiro"
+            min="1"
+            autocomplete="off"
+        >
+    </div>
+    
+    <button type="submit" class="btn btn-primary">
+        Entrar na Viagem
+    </button>
+</form>
+
+<div style="margin-top: 30px; text-align: center; font-size: 14px; color: var(--text-muted);">
+    <p>Digite o número de passageiro fornecido pelo motorista para participar da viagem.</p>
+</div>
+{% endblock %}

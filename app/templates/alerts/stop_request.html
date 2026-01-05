@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Pedir Paragem - ILHA FROTA{% endblock %}
+
+{% block header %}
+<header class="app-header">
+    <div class="header-top">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+            🌙
+        </button>
+        <div class="trip-code">PP02</div>
+    </div>
+    
+    <h1 class="app-title">PEDIR PARAGEM</h1>
+    
+    <div class="header-buttons">
+        <a href="#" class="header-btn">Iniciar</a>
+        <a href="#" class="header-btn">UMa</a>
+        <a href="#" class="header-btn">Contacto</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<form method="POST" id="stop-request-form">
+    <h2 class="page-title">Escolha o motivo da paragem:</h2>
+    
+    <!-- Hidden input to store selected reason -->
+    <input type="hidden" name="reason" id="selected-reason">
+    
+    <!-- Predefined reason buttons -->
+    <div class="option-buttons">
+        <button type="button" class="option-btn" data-value="wc">
+            Necessidade WC
+        </button>
+        
+        <button type="button" class="option-btn" data-value="cafe">
+            Pausa para café
+        </button>
+        
+        <button type="button" class="option-btn" data-value="saude">
+            Situação de saúde
+        </button>
+    </div>
+    
+    <!-- Custom reason section -->
+    <div class="custom-input-section" style="display: none;">
+        <div class="form-group">
+            <label for="custom_reason" class="form-label">Outro motivo:</label>
+            <textarea 
+                id="custom_reason" 
+                name="custom_reason" 
+                class="form-input form-textarea"
+                placeholder="Descreva o motivo da paragem..."
+                maxlength="200"
+            ></textarea>
+        </div>
+    </div>
+    
+    <!-- Other reason button -->
+    <div style="margin: 20px 0;">
+        <button type="button" class="option-btn" data-value="outro">
+            Outro motivo: ___________________
+        </button>
+    </div>
+    
+    <!-- Submit button -->
+    <div class="alert-buttons" style="justify-content: center;">
+        <button type="submit" class="alert-btn primary" disabled>
+            ALERTAR MOTORISTA
+        </button>
+    </div>
+</form>
+
+<!-- Back button -->
+<a href="{{ url_for('main.menu') }}" class="btn btn-back">
+    VOLTAR
+</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('stop-request-form');
+    const reasonInput = document.getElementById('selected-reason');
+    const customSection = document.querySelector('.custom-input-section');
+    const customInput = document.getElementById('custom_reason');
+    const submitButton = document.querySelector('.alert-btn');
+    const optionButtons = document.querySelectorAll('.option-btn');
+    
+    // Handle option button clicks
+    optionButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove selected class from all buttons
+            optionButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selected class to clicked button
+            this.classList.add('selected');
+            
+            // Set the reason value
+            const value = this.dataset.value;
+            reasonInput.value = value;
+            
+            // Show/hide custom input
+            if (value === 'outro') {
+                customSection.style.display = 'block';
+                customInput.focus();
+                submitButton.disabled = customInput.value.trim() === '';
+            } else {
+                customSection.style.display = 'none';
+                customInput.value = '';
+                submitButton.disabled = false;
+            }
+            
+            updateSubmitButton();
+        });
+    });
+    
+    // Handle custom input changes
+    customInput.addEventListener('input', function() {
+        updateSubmitButton();
+    });
+    
+    function updateSubmitButton() {
+        const selectedButton = document.querySelector('.option-btn.selected');
+        let shouldEnable = false;
+        
+        if (selectedButton) {
+            if (selectedButton.dataset.value === 'outro') {
+                shouldEnable = customInput.value.trim().length > 0;
+            } else {
+                shouldEnable = true;
+            }
+        }
+        
+        submitButton.disabled = !shouldEnable;
+        submitButton.style.opacity = shouldEnable ? '1' : '0.5';
+    }
+});
+</script>
+{% endblock %}

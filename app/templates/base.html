@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <title>{% block title %}ILHA FROTA{% endblock %}</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landscape.css') }}">>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="{{ url_for('static', filename='js/theme.js') }}" as="script">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        {% block header %}
+        <header class="app-header">
+            <div class="header-top">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+                    🌙
+                </button>
+                <div class="trip-code">
+                    {% if session.trip_id %}MP01{% else %}---{% endif %}
+                </div>
+            </div>
+            
+            <h1 class="app-title">ILHA FROTA</h1>
+            <p class="app-subtitle">Comunicação rápida durante a viagem</p>
+            
+            <div class="header-buttons">
+                <a href="#" class="header-btn">Iniciar</a>
+                <a href="#" class="header-btn">UMa</a>
+                <a href="#" class="header-btn">Contacto</a>
+            </div>
+        </header>
+        {% endblock %}
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Page Content -->
+            {% block content %}{% endblock %}
+        </main>
+        
+        <!-- Status Bar -->
+        {% block status_bar %}
+        <footer class="status-bar">
+            <div class="status-left">
+                <div class="current-time">12:34 - 20/Dez/2025</div>
+                <div class="bluetooth-status">Bluetooth: ligado</div>
+            </div>
+            <div class="status-right">
+                Passageiro #{{ session.get('passenger_number', 3) }}/{{ session.get('max_passengers', 20) }}
+            </div>
+        </footer>
+        {% endblock %}
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

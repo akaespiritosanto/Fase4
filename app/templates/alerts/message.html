@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Mensagens - ILHA FROTA{% endblock %}
+
+{% block header %}
+<header class="app-header">
+    <div class="header-top">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+            🌙
+        </button>
+        <div class="trip-code">MSG1</div>
+    </div>
+    
+    <h1 class="app-title">MENSAGENS</h1>
+    
+    <div class="header-buttons">
+        <a href="#" class="header-btn">Iniciar</a>
+        <a href="#" class="header-btn">UMa</a>
+        <a href="#" class="header-btn">Contacto</a>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<form method="POST" id="message-form">
+    <h2 class="page-title">Enviar mensagem ao motorista:</h2>
+    
+    <!-- Message type selection -->
+    <div class="form-group">
+        <label for="message_type" class="form-label">Tipo de mensagem:</label>
+        <select id="message_type" name="message_type" class="form-input">
+            <option value="general">Mensagem geral</option>
+            <option value="question">Pergunta</option>
+            <option value="suggestion">Sugestão</option>
+            <option value="complaint">Reclamação</option>
+            <option value="compliment">Elogio</option>
+        </select>
+    </div>
+    
+    <!-- Message text -->
+    <div class="form-group">
+        <label for="message_text" class="form-label">Sua mensagem:</label>
+        <textarea 
+            id="message_text" 
+            name="message_text" 
+            class="form-input form-textarea"
+            placeholder="Digite sua mensagem para o motorista..."
+            maxlength="500"
+            required
+            style="min-height: 120px;"
+        ></textarea>
+        <div style="text-align: right; font-size: 12px; color: var(--text-muted); margin-top: 5px;">
+            <span id="char-count">0</span>/500 caracteres
+        </div>
+    </div>
+    
+    <!-- Quick message templates -->
+    <div style="margin: 20px 0;">
+        <h3 style="font-size: 14px; margin-bottom: 10px; color: var(--text-primary);">
+            Mensagens rápidas:
+        </h3>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="quick-msg-btn" data-message="Obrigado pela viagem!">
+                👍 Obrigado
+            </button>
+            <button type="button" class="quick-msg-btn" data-message="Poderia diminuir a velocidade, por favor?">
+                🐌 Velocidade
+            </button>
+            <button type="button" class="quick-msg-btn" data-message="Está muito frio no ônibus.">
+                🥶 Frio
+            </button>
+            <button type="button" class="quick-msg-btn" data-message="Está muito quente no ônibus.">
+                🥵 Calor
+            </button>
+            <button type="button" class="quick-msg-btn" data-message="Quanto tempo até o próximo destino?">
+                ⏰ Tempo
+            </button>
+        </div>
+    </div>
+    
+    <!-- Submit button -->
+    <div class="alert-buttons" style="justify-content: center; margin-top: 25px;">
+        <button type="submit" class="alert-btn primary" disabled>
+            ENVIAR MENSAGEM
+        </button>
+    </div>
+</form>
+
+<!-- Back button -->
+<a href="{{ url_for('main.menu') }}" class="btn btn-back">
+    VOLTAR
+</a>
+
+<style>
+.quick-msg-btn {
+    background-color: var(--btn-secondary);
+    color: var(--btn-secondary-text);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-msg-btn:hover {
+    background-color: var(--btn-primary);
+    color: var(--btn-primary-text);
+    transform: translateY(-1px);
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('message-form');
+    const messageTextInput = document.getElementById('message_text');
+    const charCountSpan = document.getElementById('char-count');
+    const submitButton = document.querySelector('.alert-btn');
+    const quickMsgButtons = document.querySelectorAll('.quick-msg-btn');
+    
+    // Handle message input changes
+    messageTextInput.addEventListener('input', function() {
+        const length = this.value.length;
+        charCountSpan.textContent = length;
+        
+        // Update submit button state
+        const shouldEnable = length > 0 && length <= 500;
+        submitButton.disabled = !shouldEnable;
+        submitButton.style.opacity = shouldEnable ? '1' : '0.5';
+        
+        // Update character count color
+        if (length > 450) {
+            charCountSpan.style.color = '#e74c3c';
+        } else if (length > 400) {
+            charCountSpan.style.color = '#f39c12';
+        } else {
+            charCountSpan.style.color = 'var(--text-muted)';
+        }
+    });
+    
+    // Handle quick message buttons
+    quickMsgButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const message = this.dataset.message;
+            messageTextInput.value = message;
+            
+            // Trigger input event to update character count and button state
+            messageTextInput.dispatchEvent(new Event('input'));
+            
+            // Focus on textarea for potential editing
+            messageTextInput.focus();
+            messageTextInput.setSelectionRange(message.length, message.length);
+        });
+    });
+    
+    // Initial state check
+    messageTextInput.dispatchEvent(new Event('input'));
+});
+</script>
+{% endblock %}
